@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morpion avec Paris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        } 
+ 
+        body { 
+            font-family: 'Orbitron', 'Courier New', monospace; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: flex-start; 
+            color: #333; 
+            margin: 0; 
+            padding: 20px;
+            overflow: auto; 
+        } 
+ 
+        .container { 
+            text-align: center; 
+            max-width: 400px; 
+            width: 100%; 
+            padding: 10px 20px; 
+        } 
+ 
+        .money-display { 
+            display: flex; 
+            justify-content: space-between; 
+            margin: 5px 0; 
+            background: rgba(255, 255, 255, 0.7); 
+            padding: 15px; 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 12px; 
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+        } 
+ 
+        .wallet, .earnings { 
+            text-align: center; 
+            flex: 1; 
+        } 
+ 
+        .money-label { 
+            display: block; 
+            font-size: clamp(0.9rem, 3vw, 1rem); 
+            color: #666; 
+            margin-bottom: 5px; 
+        } 
+ 
+        .money-value { 
+            font-size: clamp(1.2rem, 4vw, 1.5rem); 
+            font-weight: bold; 
+            color: #27ae60; 
+        } 
+ 
+        .betting-section { 
+            margin: 20px 0; 
+            background: rgba(255, 255, 255, 0.7); 
+            padding: 15px; 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 12px; 
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+        } 
+ 
+        .bet-display { 
+            text-align: center; 
+            margin-bottom: 15px; 
+        } 
+ 
+        .bet-label { 
+            font-size: clamp(1rem, 3vw, 1.1rem); 
+            color: #666; 
+            margin-right: 10px; 
+        } 
+ 
+        .bet-value { 
+            font-size: clamp(1.2rem, 4vw, 1.4rem); 
+            font-weight: bold; 
+            color: #e74c3c; 
+        } 
+ 
+        .bet-controls { 
+            display: flex; 
+            justify-content: center; 
+            gap: 8px; 
+            flex-wrap: wrap; 
+        } 
+ 
+        .bet-btn { 
+            background: rgba(255, 255, 255, 0.7); 
+            border: 1px solid rgba(255, 255, 255, 0.4); 
+            border-radius: 8px; 
+            color: #333; 
+            padding: 8px 12px; 
+            cursor: pointer; 
+            font-size: clamp(0.8rem, 3vw, 0.9rem); 
+            font-family: 'Orbitron', monospace; 
+            font-weight: 600; 
+            backdrop-filter: blur(10px); 
+            transition: all 0.2s ease; 
+            min-width: 50px; 
+        } 
+ 
+        .bet-btn:hover { 
+            background: rgba(255, 255, 255, 0.9); 
+            transform: translateY(-1px); 
+        } 
+ 
+        .bet-btn:disabled { 
+            opacity: 0.5; 
+            cursor: not-allowed; 
+        } 
+ 
+        h1 { 
+            font-size: 2rem; 
+            margin-bottom: 20px; 
+            color: #333; 
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        } 
+ 
+        .game-board { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 8px; 
+            margin: 20px auto; 
+            width: min(300px, 90vw); 
+            height: min(300px, 90vw); 
+            background: rgba(255, 255, 255, 0.5); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            border-radius: 15px;
+            padding: 15px; 
+            backdrop-filter: blur(20px); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+        } 
+ 
+        .cell { 
+            background: rgba(255, 255, 255, 0.7); 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 10px; 
+            font-size: clamp(2rem, 8vw, 3rem); 
+            font-weight: bold; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            transition: all 0.2s ease; 
+            aspect-ratio: 1; 
+        } 
+ 
+        .cell:hover { 
+            background: rgba(255, 255, 255, 0.9); 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15); 
+        } 
+ 
+        .cell:active { 
+            background: rgba(255, 255, 255, 0.4); 
+        } 
+ 
+        .cell.occupied { 
+            cursor: not-allowed; 
+            background: rgba(255, 255, 255, 0.5); 
+        } 
+ 
+        .cell.occupied:hover { 
+            background: rgba(255, 255, 255, 0.5); 
+        } 
+ 
+        .cell.x { 
+            color: #e74c3c; 
+        } 
+ 
+        .cell.o { 
+            color: #3498db; 
+        } 
+ 
+        .cell.winning { 
+            background: rgba(255, 215, 0, 0.4); 
+            border: 1px solid rgba(255, 215, 0, 0.6); 
+            animation: pulse 1s infinite;
+        } 
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+ 
+        .score-board { 
+            display: flex; 
+            justify-content: space-between; 
+            margin: 20px 0; 
+            background: rgba(255, 255, 255, 0.7); 
+            padding: 15px; 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 12px; 
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        } 
+ 
+        .score-item { 
+            text-align: center; 
+        } 
+ 
+        .score-label { 
+            font-size: 0.9rem; 
+            color: #666; 
+            margin-bottom: 5px; 
+        } 
+ 
+        .score-value { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+        } 
+ 
+        .controls { 
+            margin-top: 20px; 
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        } 
+ 
+        .btn { 
+            background: rgba(255, 255, 255, 0.7); 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 12px; 
+            color: #333; 
+            padding: 12px 20px; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            font-family: 'Orbitron', monospace; 
+            font-weight: 600; 
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            transition: all 0.2s ease; 
+            flex: 1;
+            max-width: 150px;
+        } 
+ 
+        .btn:hover { 
+            background: rgba(255, 255, 255, 0.9); 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15); 
+        } 
+ 
+        .btn:active { 
+            background: rgba(255, 255, 255, 0.4); 
+            transform: translateY(1px); 
+        } 
+ 
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.5); 
+            align-items: center;
+            justify-content: center;
+        } 
+ 
+        .modal-content { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(20px); 
+            margin: 15% auto; 
+            padding: 30px; 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 20px; 
+            width: 90%; 
+            max-width: 450px; 
+            text-align: center; 
+            position: relative; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+        } 
+ 
+        .win-message { 
+            font-size: 2rem; 
+            font-weight: 900; 
+            margin: 20px 0; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            line-height: 1.2; 
+        } 
+ 
+        .win-message.player-win {
+            color: #27ae60; 
+            text-shadow: 2px 2px 4px rgba(39, 174, 96, 0.3); 
+        } 
+ 
+        .win-message.computer-win { 
+            color: #e74c3c; 
+            text-shadow: 2px 2px 4px rgba(231, 76, 60, 0.3); 
+        } 
+ 
+        .win-message.tie { 
+            color: #f39c12; 
+            text-shadow: 2px 2px 4px rgba(243, 156, 18, 0.3); 
+        } 
+ 
+        .win-gif { 
+            width: 150px; 
+            height: 150px; 
+            border-radius: 10px; 
+            margin: 20px 0; 
+            object-fit: cover; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2); 
+        } 
+ 
+        .win-description { 
+            font-size: 1.1rem; 
+            color: #666; 
+            margin: 15px 0; 
+            line-height: 1.4; 
+        } 
+ 
+        .money-change { 
+            font-size: 1.3rem; 
+            font-weight: bold; 
+            margin: 10px 0; 
+            padding: 10px; 
+            border-radius: 8px; 
+            background: rgba(255, 255, 255, 0.3); 
+        } 
+ 
+        .money-change.positive { 
+            color: #27ae60; 
+            background: rgba(39, 174, 96, 0.1); 
+        } 
+ 
+        .money-change.negative { 
+            color: #e74c3c; 
+            background: rgba(231, 76, 60, 0.1); 
+        } 
+ 
+        .money-change.neutral { 
+            color: #f39c12; 
+            background: rgba(243, 156, 18, 0.1); 
+        } 
+ 
+        .close { 
+            position: absolute; 
+            right: 15px; 
+            top: 15px; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            color: #666; 
+        } 
+ 
+        .close:hover { 
+            color: #333; 
+        } 
+ 
+        .difficulty-selector { 
+            margin: 20px 0; 
+            text-align: left; 
+        } 
+ 
+        .difficulty-selector h3 { 
+            margin-bottom: 10px; 
+            text-align: center; 
+            color: #333; 
+            font-size: 1.2rem; 
+        } 
+ 
+        .difficulty-selector label { 
+            display: block; 
+            margin: 12px 0; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            color: #555; 
+            background: rgba(255, 255, 255, 0.1); 
+            padding: 10px; 
+            border-radius: 8px; 
+            transition: background 0.2s ease; 
+        } 
+ 
+        .difficulty-selector label:hover { 
+            background: rgba(255, 255, 255, 0.2); 
+        } 
+ 
+        .difficulty-selector input[type="radio"] { 
+            margin-right: 10px; 
+            transform: scale(1.2); 
+        } 
+ 
+        .game-status { 
+            font-size: 1.1rem; 
+            margin: 15px 0; 
+            min-height: 25px; 
+            color: #666; 
+            font-weight: 600; 
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px;
+            border-radius: 8px;
+        } 
+ 
+        @media (max-width: 480px) { 
+            .game-board { 
+                width: 250px; 
+                height: 250px; 
+            } 
+             
+            .cell { 
+                font-size: 2.5rem;
+            } 
+             
+            h1 { 
+                font-size: 1.8rem; 
+            } 
+             
+            .modal-content { 
+                margin: 10% auto; 
+                padding: 20px; 
+            } 
+             
+            .win-gif { 
+                width: 120px; 
+                height: 120px; 
+            } 
+
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Morpion avec Paris</h1>
+        
+        <div class="money-display">
+            <div class="wallet">
+                <span class="money-label">💵 Votre Argent :</span>
+                <span class="money-value" id="playerMoney">$100</span>
+            </div>
+            <div class="earnings">
+                <span class="money-label">🏆 Gains Totaux :</span>
+                <span class="money-value" id="totalEarnings">$0</span>
+            </div>
+        </div>
+
+        <div class="betting-section">
+            <div class="bet-display">
+                <span class="bet-label">💸 Mise Actuelle :</span>
+                <span class="bet-value" id="currentBet">$5</span>
+            </div>
+            <div class="bet-controls">
+                <button class="bet-btn" onclick="changeBet(-1)">-1 $</button>
+                <button class="bet-btn" onclick="changeBet(-5)">-5 $</button>
+                <button class="bet-btn" onclick="changeBet(5)">+5 $</button>
+                <button class="bet-btn" onclick="changeBet(10)">+10 $</button>
+            </div>
+        </div>
+        
+        <div class="game-status" id="gameStatus">Cliquez sur "Nouvelle Mise" pour commencer à jouer !</div>
+        
+        <div class="game-board" id="gameBoard">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-label">Vous</div>
+                <div class="score-value" id="playerScore">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Égalités</div>
+                <div class="score-value" id="tieScore">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Ordinateur</div>
+                <div class="score-value" id="aiScore">0</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="showSettings()">⚙️ Paramètres</button>
+            <button class="btn" onclick="startNewGame()">🎰 Nouvelle Mise</button>
+        </div>
+    </div>
+
+    <!-- Fenêtre Paramètres -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Paramètres du Jeu</h2>
+            
+            <div class="difficulty-selector">
+                <h3>🎯 Choisissez la Difficulté :</h3>
+                <label>
+                    <input type="radio" name="difficulty" value="easy" checked>
+                    <strong>Facile</strong> - L'ordinateur fait des erreurs (60 % de jeu optimal)
+                </label>
+                <label>
+                    <input type="radio" name="difficulty" value="hard">
+                    <strong>Difficile</strong> - L'ordinateur joue parfaitement (100 % optimal)
+                </label>
+            </div>
+
+            <div class="difficulty-selector">
+                <h3>🎮 Qui Commence :</h3>
+                <label>
+                    <input type="radio" name="player" value="X" checked>
+                    <strong>Vous (X)</strong> - Vous commencez
+                </label>
+                <label>
+                    <input type="radio" name="player" value="O">
+                    <strong>Ordinateur (O)</strong> - L'ordinateur commence
+                </label>
+            </div>
+
+            <button class="btn" onclick="applySettings()" style="margin-top: 20px; font-size: 1.1rem;">🚀 Appliquer les Paramètres</button>
+        </div>
+    </div>
+
+    <!-- Fenêtre de Résultat -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeResultModal()">&times;</span>
+            <div id="resultMessage" class="win-message"></div>
+            <div id="resultDescription" class="win-description"></div>
+            <div id="moneyChange" class="money-change"></div>
+            <button class="btn" onclick="playAgain()" style="margin-top: 20px;">🎰 Rejouer</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialisation des variables principales
+        let board = Array(9).fill(''); // Grille du jeu vide
+        let currentPlayer = 'X'; // Joueur actuel
+        let gameActive = false; // Statut du jeu (actif ou non)
+        let playerSymbol = 'X'; // Symbole du joueur humain
+        let aiSymbol = 'O'; // Symbole de l'ordinateur
+        let difficulty = 'easy'; // Difficulté du jeu
+        let betPlaced = false; // Indique si une mise est placée
+
+        // Variables de score et d'argent
+        let scores = { player: 0, ai: 0, tie: 0 };
+        let playerMoney = 100;
+        let currentBet = 5;
+        let totalEarnings = 0;
+
+        // Fonction pour démarrer une nouvelle partie
+        function startNewGame() {
+            if (currentBet > playerMoney) {
+                alert(`💸 Fonds insuffisants ! Il vous reste seulement $${playerMoney}.`);
+                return;
+            }
+
+            if (!betPlaced) {
+                playerMoney -= currentBet; // Déduit la mise
+                betPlaced = true;
+                updateMoneyDisplay();
+            }
+
+            resetGame(); // Réinitialise la grille
+        }
+
+        // Changer la valeur de la mise
+        function changeBet(amount) {
+            const newBet = currentBet + amount;
+
+            if (newBet < 1) {
+                alert('💰 La mise minimale est de $1 !');
+                return;
+            }
+
+            if (newBet > playerMoney && !betPlaced) {
+                alert(`💸 Mise trop élevée ! Maximum autorisé : $${playerMoney}`);
+                return;
+            }
+
+            currentBet = newBet;
+            document.getElementById('currentBet').textContent = `$${currentBet}`;
+        }
+
+        // Met à jour l'affichage de l'argent
+        function updateMoneyDisplay() {
+            document.getElementById('playerMoney').textContent = `$${playerMoney}`;
+            document.getElementById('totalEarnings').textContent = `$${totalEarnings}`;
+        }
+
+        // Ajoute les écouteurs sur les cases
+        function addEventListeners() {
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                cell.addEventListener('click', handleCellClick);
+            });
+        }
+
+        // Gestion du clic sur une case
+        function handleCellClick(e) {
+            const index = parseInt(e.target.dataset.index);
+
+            if (!gameActive || board[index] !== '') return;
+            if (currentPlayer !== playerSymbol) return;
+
+            makeMove(index, playerSymbol);
+
+            if (gameActive && currentPlayer === aiSymbol) {
+                setTimeout(() => makeAIMove(), 300);
+            }
+        }
+
+        // Effectue un coup
+        function makeMove(index, symbol) {
+            board[index] = symbol;
+            const cell = document.querySelector(`[data-index="${index}"]`);
+            cell.textContent = symbol;
+            cell.classList.add(symbol.toLowerCase(), 'occupied');
+
+            if (checkWin(symbol)) {
+                endGame(symbol);
+            } else if (board.every(cell => cell !== '')) {
+                endGame('tie');
+            } else {
+                currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                updateGameStatus();
+            }
+        }
+
+        // L'ordinateur joue un coup
+        function makeAIMove() {
+            if (!gameActive) return;
+
+            updateGameStatus("L'ordinateur réfléchit...");
+
+            let move = difficulty === 'hard' ? getBestMove() : getEasyMove();
+
+            setTimeout(() => makeMove(move, aiSymbol), 500);
+        }
+
+        // IA en mode difficile : coup optimal
+        function getBestMove() {
+            // Vérifie si l'IA peut gagner
+            for (let i = 0; i < 9; i++) {
+                if (board[i] === '') {
+                    board[i] = aiSymbol;
+                    if (checkWin(aiSymbol)) {
+                        board[i] = '';
+                        return i;
+                    }
+                    board[i] = '';
+                }
+            }
+
+            // Bloque le joueur si nécessaire
+            for (let i = 0; i < 9; i++) {
+                if (board[i] === '') {
+                    board[i] = playerSymbol;
+                    if (checkWin(playerSymbol)) {
+                        board[i] = '';
+                        return i;
+                    }
+                    board[i] = '';
+                }
+            }
+
+            if (board[4] === '') return 4; // Prend le centre si disponible
+
+            const corners = [0, 2, 6, 8];
+            const availableCorners = corners.filter(i => board[i] === '');
+            if (availableCorners.length > 0) {
+                return availableCorners[Math.floor(Math.random() * availableCorners.length)];
+            }
+
+            const availableMoves = board.map((cell, index) => cell === '' ? index : null).filter(val => val !== null);
+            return availableMoves[Math.floor(Math.random() * availableMoves.length)];
+        }
+
+        // IA en mode facile : 60% optimal, 40% aléatoire
+        function getEasyMove() {
+            if (Math.random() < 0.6) return getBestMove();
+
+            const availableMoves = board.map((cell, index) => cell === '' ? index : null).filter(val => val !== null);
+            return availableMoves[Math.floor(Math.random() * availableMoves.length)];
+        }
+
+        // Vérifie s'il y a un gagnant
+        function checkWin(symbol) {
+            const winPatterns = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8],
+                [0, 3, 6], [1, 4, 7], [2, 5, 8],
+                [0, 4, 8], [2, 4, 6]
+            ];
+
+            const winningPattern = winPatterns.find(pattern =>
+                pattern.every(index => board[index] === symbol)
+            );
+
+            if (winningPattern) {
+                highlightWinningCells(winningPattern);
+                return true;
+            }
+            return false;
+        }
+
+        // Met en surbrillance les cellules gagnantes
+        function highlightWinningCells(pattern) {
+            pattern.forEach(index => {
+                document.querySelector(`[data-index="${index}"]`).classList.add('winning');
+            });
+        }
+
+        // Termine le jeu avec un gagnant ou une égalité
+        function endGame(winner) {
+            gameActive = false;
+            betPlaced = false;
+
+            let message = '';
+            let winnings = 0;
+            let description = '';
+            let moneyChangeClass = '';
+            let resultClass = '';
+
+            if (winner === playerSymbol) {
+                scores.player++;
+                winnings = currentBet * 2;
+                playerMoney += winnings;
+                totalEarnings += winnings;
+                description = 'Victoire ! Vous avez doublé votre mise.';
+                moneyChangeClass = 'positive';
+                resultClass = 'player-win';
+                message = 'VOUS AVEZ GAGNÉ !';
+            } else if (winner === aiSymbol) {
+                scores.ai++;
+                description = 'Dommage ! L\'ordinateur a gagné.';
+                moneyChangeClass = 'negative';
+                resultClass = 'computer-win';
+                message = 'L\'ORDINATEUR A GAGNÉ';
+            } else {
+                scores.tie++;
+                playerMoney += currentBet;
+                description = 'Égalité ! Votre mise vous est rendue.';
+                moneyChangeClass = 'neutral';
+                resultClass = 'tie';
+                message = 'MATCH NUL';
+            }
+
+            updateScores();
+            updateMoneyDisplay();
+
+            // Afficher le résultat
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultMessage').className = `win-message ${resultClass}`;
+            document.getElementById('resultDescription').textContent = description;
+            
+            const moneyChangeElement = document.getElementById('moneyChange');
+            moneyChangeElement.textContent = winner === playerSymbol ? `+$${winnings}` : (winner === 'tie' ? `+$${currentBet}` : `-$${currentBet}`);
+            moneyChangeElement.className = `money-change ${moneyChangeClass}`;
+            
+            document.getElementById('resultModal').style.display = 'flex';
+
+            if (playerMoney < 1) {
+                setTimeout(() => {
+                    if (confirm('💸 Vous êtes ruiné ! Voulez-vous $50 pour continuer ?')) {
+                        playerMoney = 50;
+                        updateMoneyDisplay();
+                    }
+                }, 2000);
+            }
+        }
+
+        // Met à jour les scores affichés
+        function updateScores() {
+            document.getElementById('playerScore').textContent = scores.player;
+            document.getElementById('aiScore').textContent = scores.ai;
+            document.getElementById('tieScore').textContent = scores.tie;
+        }
+
+        // Met à jour le message de statut du jeu
+        function updateGameStatus(customMessage) {
+            const statusElement = document.getElementById('gameStatus');
+
+            if (customMessage) {
+                statusElement.textContent = customMessage;
+                return;
+            }
+
+            if (!gameActive) {
+                statusElement.textContent = 'Cliquez sur "Nouvelle Mise" pour commencer à jouer !';
+                return;
+            }
+
+            if (currentPlayer === playerSymbol) {
+                statusElement.textContent = `À vous de jouer (${playerSymbol}) - Mode ${difficulty}`;
+            } else {
+                statusElement.textContent = `Tour de l'ordinateur (${aiSymbol}) - Mode ${difficulty}`;
+            }
+        }
+
+        // Réinitialise la grille et les classes CSS
+        function resetGame() {
+            board = Array(9).fill('');
+            gameActive = true;
+            currentPlayer = playerSymbol;
+
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.classList.remove('x', 'o', 'occupied', 'winning');
+            });
+
+            updateGameStatus();
+
+            if (currentPlayer === aiSymbol) {
+                setTimeout(() => makeAIMove(), 500);
+            }
+        }
+
+        // Ouvre la fenêtre des paramètres
+        function showSettings() {
+            document.getElementById('settingsModal').style.display = 'flex';
+        }
+
+        // Ferme la fenêtre des paramètres
+        function closeModal() {
+            document.getElementById('settingsModal').style.display = 'none';
+        }
+
+        // Ferme la fenêtre de résultat
+        function closeResultModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        // Applique les paramètres choisis
+        function applySettings() {
+            const difficultyRadios = document.querySelectorAll('input[name="difficulty"]');
+            difficultyRadios.forEach(radio => {
+                if (radio.checked) difficulty = radio.value;
+            });
+
+            const playerRadios = document.querySelectorAll('input[name="player"]');
+            playerRadios.forEach(radio => {
+                if (radio.checked) {
+                    playerSymbol = radio.value;
+                    aiSymbol = radio.value === 'X' ? 'O' : 'X';
+                    currentPlayer = 'X';
+                }
+            });
+
+            closeModal();
+            updateGameStatus();
+            
+            // Réinitialiser le jeu si une partie était en cours
+            if (gameActive) {
+                resetGame();
+            }
+        }
+
+        // Redémarre après une victoire/défaite
+        function playAgain() {
+            closeResultModal();
+            startNewGame();
+        }
+
+        // Ferme les modales si on clique en dehors
+        window.onclick = function(event) {
+            const settingsModal = document.getElementById('settingsModal');
+            const resultModal = document.getElementById('resultModal');
+
+            if (event.target === settingsModal) closeModal();
+            if (event.target === resultModal) closeResultModal();
+        }
+
+        // Initialise le jeu quand la page est chargée
+        window.addEventListener('DOMContentLoaded', function () {
+            addEventListeners();
+            updateMoneyDisplay();
+            updateScores();
+
+            gameActive = false;
+            playerSymbol = 'X';
+            aiSymbol = 'O';
+            currentPlayer = 'X';
+            difficulty = 'easy';
+            betPlaced = false;
+
+            updateGameStatus();
+        });
+    </script>
+</body>
+</html>
