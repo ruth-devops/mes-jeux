@@ -3,789 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruth Pumu</title>
-    <link rel="icon" href="img.jpg" type="favicon"/>
+    <title>Ruth Pumu | Portfolio</title>
+    <link rel="icon" href="img.jpg" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* Variables et reset */
-        :root {
-            --primary-color: #4a6cf7;
-            --secondary-color: #6f42c1;
-            --dark-color: #1d2144;
-            --light-color: #f8f9ff;
-            --text-color: #333333;
-            --text-light: #666666;
-            --transition: all 0.3s ease;
-            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            --border-radius: 8px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--light-color);
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: var(--primary-color);
-            color: white;
-            border-radius: 30px;
-            font-weight: 500;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            box-shadow: var(--shadow);
-        }
-
-        .btn:hover {
-            background: var(--secondary-color);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--dark-color);
-            margin-bottom: 15px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 70px;
-            height: 3px;
-            background: var(--primary-color);
-        }
-
-        .section-title p {
-            color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-
-        header.scrolled {
-            padding: 10px 0;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--dark-color);
-        }
-
-        .logo span {
-            color: var(--primary-color);
-        }
-
-        .nav-menu {
-            display: flex;
-        }
-
-        .nav-menu li {
-            margin: 0 15px;
-        }
-
-        .nav-menu a {
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .nav-menu a:hover {
-            color: var(--primary-color);
-        }
-
-        .hamburger {
-            display: none;
-            cursor: pointer;
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            background: linear-gradient(135deg, rgba(74, 108, 247, 0.1) 0%, rgba(111, 66, 193, 0.1) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -100px;
-            right: -100px;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            opacity: 0.1;
-            z-index: -1;
-        }
-
-        .hero-content {
-            max-width: 600px;
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            color: var(--dark-color);
-        }
-
-        .hero-content h1 span {
-            color: var(--primary-color);
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            color: var(--text-light);
-        }
-
-        .hero-buttons .btn:first-child {
-            margin-right: 15px;
-        }
-
-        .hero-image {
-            position: absolute;
-            right: 10%;
-            bottom: 0;
-            width: 40%;
-            max-width: 500px;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(74, 108, 247, 0.1);
-            border-radius: 50%;
-            height: 400px;
-            width: 400px;
-        }
-
-        .hero-image i {
-            font-size: 10rem;
-            color: var(--primary-color);
-            opacity: 0.5;
-        }
-
-        /* About Section */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .about-image {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(74, 108, 247, 0.1);
-            border-radius: 20px;
-            height: 400px;
-        }
-
-        .about-image i {
-            font-size: 10rem;
-            color: var(--primary-color);
-            opacity: 0.5;
-        }
-
-        .about-content h3 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: var(--dark-color);
-        }
-
-        .about-content p {
-            margin-bottom: 15px;
-            color: var(--text-light);
-        }
-
-        .about-info {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .info-item {
-            display: flex;
-            align-items: center;
-        }
-
-        .info-item i {
-            color: var(--primary-color);
-            font-size: 1.2rem;
-            margin-right: 10px;
-        }
-
-        /* Skills Section */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .skill-item {
-            background: white;
-            padding: 30px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-
-        .skill-item:hover {
-            transform: translateY(-10px);
-        }
-
-        .skill-icon {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-        }
-
-        .skill-title {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--dark-color);
-        }
-
-        .skill-desc {
-            color: var(--text-light);
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .project-item {
-            background: white;
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-item:hover {
-            transform: translateY(-10px);
-        }
-
-        .project-icon {
-            height: 150px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            font-size: 3rem;
-        }
-
-        .project-content {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-title {
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-            color: var(--dark-color);
-        }
-
-        .project-desc {
-            color: var(--text-light);
-            margin-bottom: 15px;
-            flex-grow: 1;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            margin-bottom: 15px;
-        }
-
-        .project-tag {
-            background: rgba(74, 108, 247, 0.1);
-            color: var(--primary-color);
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-right: 10px;
-            margin-bottom: 10px;
-        }
-
-        .project-link {
-            color: var(--primary-color);
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            transition: var(--transition);
-        }
-
-        .project-link i {
-            margin-left: 5px;
-            transition: var(--transition);
-        }
-
-        .project-link:hover {
-            color: var(--secondary-color);
-        }
-
-        .project-link:hover i {
-            transform: translateX(5px);
-        }
-
-        /* Contact Section */
-        .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 25px;
-        }
-
-        .contact-icon {
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            margin-right: 15px;
-        }
-
-        .contact-details h4 {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-            color: var(--dark-color);
-        }
-
-        .contact-details p {
-            color: var(--text-light);
-        }
-
-        .social-links {
-            display: flex;
-            margin-top: 20px;
-        }
-
-        .social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--primary-color);
-            color: white;
-            margin-right: 15px;
-            transition: var(--transition);
-        }
-
-        .social-link:hover {
-            background: var(--secondary-color);
-            transform: translateY(-5px);
-        }
-
-        .contact-form {
-            background: white;
-            padding: 30px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: var(--border-radius);
-            font-family: inherit;
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            border-color: var(--primary-color);
-            outline: none;
-        }
-
-        textarea.form-control {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark-color);
-            color: white;
-            padding: 50px 0 20px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .footer-logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        .footer-logo span {
-            color: var(--primary-color);
-        }
-
-        .footer-desc {
-            margin-bottom: 20px;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .footer-title {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 50px;
-            height: 2px;
-            background: var(--primary-color);
-        }
-
-        .footer-links li {
-            margin-bottom: 10px;
-        }
-
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.7);
-            transition: var(--transition);
-        }
-
-        .footer-links a:hover {
-            color: var(--primary-color);
-            padding-left: 5px;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .hero-content h1 {
-                font-size: 2.8rem;
-            }
-            
-            .about-grid,
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .about-image {
-                margin-bottom: 30px;
-                height: 300px;
-            }
-            
-            .hero-image {
-                display: none;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-menu {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 250px;
-                height: 100vh;
-                background: white;
-                flex-direction: column;
-                padding: 80px 20px;
-                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-                transition: var(--transition);
-            }
-            
-            .nav-menu.active {
-                right: 0;
-            }
-            
-            .nav-menu li {
-                margin: 15px 0;
-            }
-            
-            .hamburger {
-                display: block;
-                z-index: 1001;
-            }
-            
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero-buttons .btn {
-                margin-bottom: 15px;
-                display: block;
-                width: 100%;
-            }
-            
-            .hero-buttons .btn:first-child {
-                margin-right: 0;
-            }
-            
-            .section {
-                padding: 60px 0;
-            }
-            
-            .section-title h2 {
-                font-size: 2rem;
-            }
-            
-            .about-image i,
-            .hero-image i {
-                font-size: 6rem;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .hero-content h1 {
-                font-size: 2rem;
-            }
-            
-            .about-info {
-                grid-template-columns: 1fr;
-            }
-            
-            .skill-item,
-            .project-item {
-                padding: 20px;
-            }
-            
-            .project-icon {
-                height: 120px;
-            }
-            
-            .about-image {
-                height: 250px;
-            }
-            
-            .about-image i {
-                font-size: 5rem;
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Header -->
-    <header id="header">
+    <header class="header" id="header">
         <div class="container">
             <nav class="navbar">
-                <a href="#" class="logo">Port<span>folio</span></a>
-                <ul class="nav-menu">
-                    <li><a href="#home">Accueil</a></li>
-                    <li><a href="#about">À propos</a></li>
-                    <li><a href="#skills">Compétences</a></li>
-                    <li><a href="#projects">Projets</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                <a href="#" class="logo">
+                    Ruth Pumu
+                    <span class="logo-dot"></span>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link">Accueil</a></li>
+                    <li><a href="#about" class="nav-link">À propos</a></li>
+                    <li><a href="#skills" class="nav-link">Compétences</a></li>
+                    <li><a href="#projects" class="nav-link">Projets</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
-                <div class="hamburger">
+                
+                <button class="menu-toggle" id="menuToggle">
                     <i class="fas fa-bars"></i>
-                </div>
+                </button>
             </nav>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        
         <div class="container">
             <div class="hero-content">
-                <h1>Bonjour, je suis <span>Ruth Pumu</span></h1>
-                <p>Développeuse web passionnée par la création d'expériences numériques exceptionnelles.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn">Voir mes projets</a>
-                    <a href="#contact" class="btn btn-outline">Me contacter</a>
+                <div class="hero-badge animate-fade-in-up delay-100">
+                    <i class="fas fa-sparkles"></i>
+                    <span>Développeuse Web Passionnée</span>
+                </div>
+                
+                <h1 class="hero-title animate-fade-in-up delay-200">
+                    Je crée des expériences<br>
+                    numériques <span class="gradient-text">exceptionnelles</span>
+                </h1>
+                
+                <p class="hero-subtitle animate-fade-in-up delay-300">
+                    Je transforme vos idées en réalité avec des solutions web innovantes, 
+                    esthétiques et performantes. Spécialisée en développement frontend 
+                    et création d'interfaces utilisateur intuitives.
+                </p>
+                
+                <div class="hero-buttons animate-fade-in-up delay-400">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Voir mes projets
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-paper-plane"></i>
+                        Me contacter
+                    </a>
                 </div>
             </div>
         </div>
+        
         <div class="hero-image">
-            <i class="fas fa-laptop-code"></i>
+            <div class="hero-image-inner">
+                <img src="img.jpg" alt="Ruth Pumu" class="hero-image-main">
+                <div class="hero-shape hero-shape-1"></div>
+                <div class="hero-shape hero-shape-2"></div>
+            </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="section">
+    <section id="about" class="section about">
         <div class="container">
             <div class="section-title">
-                <h2>À propos de moi</h2>
-                <p>Découvrez qui je suis, ce que je fais et mes objectifs</p>
+                <span class="section-subtitle animate-fade-in-up">À propos de moi</span>
+                <h2 class="section-heading animate-fade-in-up delay-100">
+                    Passionnée par le<br>
+                    code et le design
+                </h2>
+                <p class="section-description animate-fade-in-up delay-200">
+                    Je suis une développeuse web créative qui aime transformer des concepts 
+                    en expériences digitales mémorables.
+                </p>
             </div>
+            
             <div class="about-grid">
-                <div class="about-image">
-                    <img src="img.jpg" alt="">
+                <div class="about-image animate-slide-left">
+                    <img src="img.jpg" alt="Ruth Pumu" class="about-img">
+                    <div class="about-badge">
+                        <i class="fas fa-heart"></i>
+                        <span>Passionnée par le code</span>
+                    </div>
                 </div>
-                <div class="about-content">
-                    <h3>Développeuse Web</h3>
-                    <p>Je suis une développeuse web passionnée par la création d'expériences numériques exceptionnelles. Mon objectif est de créer des sites et applications performants, esthétiques et adaptés aux besoins de mes clients.</p>
-                    <p>Je transforme vos idées en réalité numérique avec un code propre et des solutions innovantes.</p>
+                
+                <div class="about-content animate-slide-right delay-200">
+                    <h3>Créatrice d'expériences digitales</h3>
+                    
+                    <div class="about-text">
+                        <p>
+                            Je m'appelle Ruth Pumu, développeuse web spécialisée dans la création 
+                            d'interfaces utilisateur modernes et responsives. Mon objectif est de 
+                            concevoir des solutions qui allient esthétique, performance et 
+                            fonctionnalité.
+                        </p>
+                        <p>
+                            Chaque projet est pour moi l'opportunité de créer quelque chose d'unique, 
+                            en accord avec les besoins spécifiques de mes clients et les dernières 
+                            tendances du web.
+                        </p>
+                    </div>
+                    
                     <div class="about-info">
                         <div class="info-item">
-                            <i class="fas fa-chevron-right"></i>
-                            <span><strong>Nom :</strong> Ruth Pumu</span>
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <strong>Nom :</strong>
+                                <span>Ruth Pumu</span>
+                            </div>
                         </div>
+                        
                         <div class="info-item">
-                            <i class="fas fa-chevron-right"></i>
-                            <span><strong>Email :</strong> ruthpumu778@gmail.com</span>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email :</strong>
+                                <span>ruthpumu778@gmail.com</span>
+                            </div>
                         </div>
+                        
                         <div class="info-item">
-                            <i class="fas fa-chevron-right"></i>
-                            <span><strong>Âge :</strong> 21 ans</span>
+                            <i class="fas fa-cake-candles"></i>
+                            <div>
+                                <strong>Âge :</strong>
+                                <span>21 ans</span>
+                            </div>
                         </div>
+                        
                         <div class="info-item">
-                            <i class="fas fa-chevron-right"></i>
-                            <span><strong>Localisation :</strong> Kinshasa, RDC</span>
+                            <i class="fas fa-location-dot"></i>
+                            <div>
+                                <strong>Localisation :</strong>
+                                <span>Kinshasa, RDC</span>
+                            </div>
                         </div>
                     </div>
-                    <a href="#contact" class="btn">Me contacter</a>
+                    
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-comment"></i>
+                        Discutons de votre projet
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="section" style="background: rgba(74, 108, 247, 0.03);">
+    <section id="skills" class="section skills">
+        <div class="skills-bg"></div>
+        
         <div class="container">
             <div class="section-title">
-                <h2>Mes compétences</h2>
-                <p>Voici les technologies et domaines dans lesquels j'excelle</p>
+                <span class="section-subtitle animate-fade-in-up">Mes compétences</span>
+                <h2 class="section-heading animate-fade-in-up delay-100">
+                    Expertise technique<br>
+                    et créative
+                </h2>
+                <p class="section-description animate-fade-in-up delay-200">
+                    Je maîtrise un ensemble de technologies modernes pour créer 
+                    des solutions web innovantes et performantes.
+                </p>
             </div>
-            <div class="skills-container">
-                <div class="skill-item">
+            
+            <div class="skills-grid">
+                <div class="skill-card animate-fade-in-up delay-100">
                     <div class="skill-icon">
                         <i class="fas fa-code"></i>
                     </div>
                     <h3 class="skill-title">Développement Frontend</h3>
-                    <p class="skill-desc">HTML, CSS, JavaScript, Bootstrap, Tailwind CSS. Création d'interfaces utilisateur réactives et attrayantes.</p>
+                    <p class="skill-description">
+                        Création d'interfaces utilisateur réactives et intuitives avec HTML5, 
+                        CSS3, JavaScript et les frameworks modernes. Conception de designs 
+                        responsifs qui s'adaptent parfaitement à tous les appareils.
+                    </p>
                 </div>
-                <div class="skill-item">
+                
+                <div class="skill-card animate-fade-in-up delay-200">
                     <div class="skill-icon">
-                        <i class="fas fa-server"></i>
+                        <i class="fas fa-paint-brush"></i>
                     </div>
-                    <h3 class="skill-title">Développement Backend</h3>
-                    <p class="skill-desc">Node.js, Express.js, MySQL. Développement d'API robustes et de systèmes serveur performants.</p>
+                    <h3 class="skill-title">UI/UX Design</h3>
+                    <p class="skill-description">
+                        Conception d'expériences utilisateur optimales avec une attention 
+                        particulière aux détails, à l'accessibilité et à l'esthétique. 
+                        Création de prototypes interactifs et de design systems cohérents.
+                    </p>
                 </div>
-                <div class="skill-item">
+                
+                <div class="skill-card animate-fade-in-up delay-300">
                     <div class="skill-icon">
                         <i class="fas fa-mobile-alt"></i>
                     </div>
-                    <h3 class="skill-title">Design Responsive</h3>
-                    <p class="skill-desc">Création de sites adaptés à tous les appareils et tailles d'écran pour une expérience utilisateur optimale.</p>
+                    <h3 class="skill-title">Développement Responsive</h3>
+                    <p class="skill-description">
+                        Création de sites et applications qui s'adaptent parfaitement à toutes 
+                        les tailles d'écran, des smartphones aux ordinateurs de bureau. 
+                        Optimisation des performances et de l'expérience utilisateur sur mobile.
+                    </p>
                 </div>
             </div>
         </div>
@@ -795,53 +223,87 @@
     <section id="projects" class="section">
         <div class="container">
             <div class="section-title">
-                <h2>Mes projets</h2>
-                <p>Découvrez une sélection de mes réalisations</p>
+                <span class="section-subtitle animate-fade-in-up">Mes projets</span>
+                <h2 class="section-heading animate-fade-in-up delay-100">
+                    Réalisations<br>
+                    récentes
+                </h2>
+                <p class="section-description animate-fade-in-up delay-200">
+                    Découvrez une sélection de mes projets créatifs et techniques, 
+                    combinant design moderne et code performant.
+                </p>
             </div>
+            
             <div class="projects-grid">
-                <div class="project-item">
-                    <div class="project-icon">
+                <div class="project-card animate-fade-in-up delay-100">
+                    <div class="project-header">
                         <i class="fas fa-gamepad"></i>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Jeu Tic Tac Toe</h3>
-                        <p class="project-desc">Une version interactive du jeu Tic Tac Toe avec une interface personnalisée, une gestion des scores et des effets visuels attrayants.</p>
+                        <p class="project-description">
+                            Version moderne du jeu classique Tic Tac Toe avec interface 
+                            personnalisée, gestion des scores en temps réel et animations 
+                            fluides. Une expérience de jeu immersive avec design minimaliste.
+                        </p>
                         <div class="project-tags">
                             <span class="project-tag">JavaScript</span>
                             <span class="project-tag">HTML5</span>
                             <span class="project-tag">CSS3</span>
+                            <span class="project-tag">Animations</span>
                         </div>
-                        <a href="tictac.html" class="project-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                        <a href="games/tictac.html" class="project-link">
+                            Voir le projet
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
-                <div class="project-item">
-                    <div class="project-icon">
+                
+                <div class="project-card animate-fade-in-up delay-200">
+                    <div class="project-header">
                         <i class="fas fa-snake"></i>
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Jeu du Serpent</h3>
-                        <p class="project-desc">Implémentation du jeu classique du serpent avec des fonctionnalités modernes, un système de score et des commandes tactiles.</p>
+                        <p class="project-description">
+                            Implémentation moderne du jeu Snake avec système de score, 
+                            niveaux de difficulté et effets visuels attrayants. Interface 
+                            intuitive avec contrôles tactiles et clavier optimisés.
+                        </p>
                         <div class="project-tags">
                             <span class="project-tag">JavaScript</span>
-                            <span class="project-tag">Canvas</span>
-                            <span class="project-tag">UI Design</span>
+                            <span class="project-tag">Canvas API</span>
+                            <span class="project-tag">Game Design</span>
+                            <span class="project-tag">Responsive</span>
                         </div>
-                        <a href="snake.html" class="project-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                        <a href="games/snake.html" class="project-link">
+                            Voir le projet
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
-                <div class="project-item">
-                    <div class="project-icon">
+                
+                <div class="project-card animate-fade-in-up delay-300">
+                    <div class="project-header">
                         <i class="fas fa-bird"></i>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title"> Flappy Bird</h3>
-                        <p class="project-desc">Une version interactive de Flappy Bird avec une interface utilisateur moderne, des effets visuels attrayants et des fonctionnalités de score.</p>
+                        <h3 class="project-title">Flappy Bird</h3>
+                        <p class="project-description">
+                            Adaptation moderne du célèbre jeu Flappy Bird avec graphiques 
+                            améliorés, système de records et mécaniques de jeu fluides. 
+                            Design épuré avec des effets de particules et animations CSS3.
+                        </p>
                         <div class="project-tags">
                             <span class="project-tag">JavaScript</span>
-                            <span class="project-tag">HTML5</span>
-                            <span class="project-tag">CSS3</span>
+                            <span class="project-tag">HTML5 Game</span>
+                            <span class="project-tag">CSS Animations</span>
+                            <span class="project-tag">Mobile First</span>
                         </div>
-                        <a href="bird.html" class="project-link">Voir le projet <i class="fas fa-arrow-right"></i></a>
+                        <a href="games/bird.html" class="project-link">
+                            Voir le projet
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -849,173 +311,163 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section" style="background: rgba(74, 108, 247, 0.03);">
+    <section id="contact" class="section contact">
         <div class="container">
             <div class="section-title">
-                <h2>Me contacter</h2>
-                <p>N'hésitez pas à me contacter pour discuter de votre projet</p>
+                <span class="section-subtitle animate-fade-in-up">Me contacter</span>
+                <h2 class="section-heading animate-fade-in-up delay-100">
+                    Travaillons<br>
+                    ensemble
+                </h2>
+                <p class="section-description animate-fade-in-up delay-200">
+                    Vous avez un projet en tête ? Discutons-en pour le concrétiser.
+                </p>
             </div>
+            
             <div class="contact-container">
                 <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
+                    <h3 class="animate-fade-in-up delay-100">Restons en contact</h3>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item animate-fade-in-up delay-200">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Localisation</h4>
+                                <p>Kinshasa, République Démocratique du Congo</p>
+                            </div>
                         </div>
-                        <div class="contact-details">
-                            <h4>Localisation</h4>
-                            <p>Kinshasa, RDC</p>
+                        
+                        <div class="contact-item animate-fade-in-up delay-300">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>ruthpumu778@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item animate-fade-in-up delay-400">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Téléphone</h4>
+                                <p>+243 82 047 40 29</p>
+                            </div>
                         </div>
                     </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <p>ruthpumu778@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Téléphone</h4>
-                            <p>+243 82 047 40 29</p>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    
+                    <div class="social-links animate-fade-in-up delay-500">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
                     </div>
                 </div>
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" class="form-control" placeholder="Votre nom" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" class="form-control" placeholder="Votre email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" class="form-control" placeholder="Sujet" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea class="form-control" placeholder="Votre message" required></textarea>
-                        </div>
-                        <button type="submit" class="btn">Envoyer le message</button>
-                    </form>
+                
+                <div class="contact-action animate-fade-in-up delay-600">
+                    <h3>Prêt à démarrer ?</h3>
+                    <p>
+                        Envoyez-moi un email pour discuter de votre projet, 
+                        obtenir un devis ou simplement échanger sur vos idées. 
+                        Je vous répondrai dans les plus brefs délais.
+                    </p>
+                    
+                    <a href="mailto:ruthpumu778@gmail.com" class="contact-email">
+                        <i class="fas fa-paper-plane"></i>
+                        ruthpumu778@gmail.com
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-about">
-                    <div class="footer-logo">Port<span>folio</span></div>
-                    <p class="footer-desc">Développeuse web passionnée par la création d'expériences numériques exceptionnelles.</p>
+                    <div class="footer-logo">
+                        Ruth Pumu
+                        <span class="footer-logo-dot"></span>
+                    </div>
+                    <p class="footer-description">
+                        Développeuse web passionnée par la création d'expériences 
+                        numériques exceptionnelles qui allient esthétique, performance 
+                        et innovation.
+                    </p>
                 </div>
+                
                 <div class="footer-links">
-                    <h3 class="footer-title">Liens rapides</h3>
-                    <ul>
-                        <li><a href="#home">Accueil</a></li>
-                        <li><a href="#about">À propos</a></li>
-                        <li><a href="#skills">Compétences</a></li>
-                        <li><a href="#projects">Projets</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
+                    <h3 class="footer-title">Navigation</h3>
+                    <div class="footer-links">
+                        <a href="#home" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            Accueil
+                        </a>
+                        <a href="#about" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            À propos
+                        </a>
+                        <a href="#skills" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            Compétences
+                        </a>
+                        <a href="#projects" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            Projets
+                        </a>
+                        <a href="#contact" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            Contact
+                        </a>
+                    </div>
                 </div>
+                
                 <div class="footer-links">
                     <h3 class="footer-title">Compétences</h3>
-                    <ul>
-                        <li><a href="#">Développement Web</a></li>
-                        <li><a href="#">UI/UX Design</a></li>
-                        <li><a href="#">Applications Responsive</a></li>
-                        <li><a href="#">Développement Frontend</a></li>
-                        <li><a href="#">Intégration API</a></li>
-                    </ul>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            Développement Frontend
+                        </a>
+                        <a href="#" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            UI/UX Design
+                        </a>
+                        <a href="#" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            Responsive Design
+                        </a>
+                        <a href="#" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            Développement Web
+                        </a>
+                        <a href="#" class="footer-link">
+                            <i class="fas fa-chevron-right"></i>
+                            Animation CSS/JS
+                        </a>
+                    </div>
                 </div>
             </div>
-            <div class="copyright">
-                <p>&copy; 2023 Tous droits réservés. Conçu avec ❤️ par Ruth Pumu</p>
+            
+            <div class="footer-bottom">
+                <p class="copyright">
+                    &copy; 2024 Ruth Pumu. Tous droits réservés. 
+                    Conçu avec <span class="heart">♥</span> et passion.
+                </p>
             </div>
         </div>
     </footer>
 
-    <script>
-        // Menu mobile toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
-        
-        hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            hamburger.querySelector('i').classList.toggle('fa-bars');
-            hamburger.querySelector('i').classList.toggle('fa-times');
-        });
-        
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-                hamburger.querySelector('i').classList.add('fa-bars');
-                hamburger.querySelector('i').classList.remove('fa-times');
-            });
-        });
-        
-        // Header scroll effect
-        const header = document.getElementById('header');
-        
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 100) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-        
-        // Contact form submission
-        const contactForm = document.getElementById('contactForm');
-        
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            // Here you would normally send the form data to a server
-            // For this example, we'll just show an alert
-            alert('Merci pour votre message ! Je vous répondrai très bientôt.');
-            contactForm.reset();
-        });
-        
-        // Animation on scroll
-        function animateOnScroll() {
-            const elements = document.querySelectorAll('.skill-item, .project-item');
-            
-            elements.forEach(element => {
-                const elementPosition = element.getBoundingClientRect().top;
-                const screenPosition = window.innerHeight / 1.3;
-                
-                if (elementPosition < screenPosition) {
-                    element.style.opacity = 1;
-                    element.style.transform = 'translateY(0)';
-                }
-            });
-        }
-        
-        // Initialize elements for animation
-        document.querySelectorAll('.skill-item, .project-item').forEach(element => {
-            element.style.opacity = 0;
-            element.style.transform = 'translateY(50px)';
-            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-        });
-        
-        // Listen for scroll events
-        window.addEventListener('scroll', animateOnScroll);
-        // Initial check in case elements are already in view
-        window.addEventListener('load', animateOnScroll);
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>

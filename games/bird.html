@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <!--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-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de l'Oiseau</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+            overflow: hidden;
+        }
+        
+        .game-container {
+            position: relative;
+            width: 360px;
+            height: 640px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        #game-canvas {
+            background-color: #4facfe;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .score-display {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+        
+        .start-screen, .game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            z-index: 20;
+        }
+        
+        .game-over-screen {
+            display: none;
+        }
+        
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #ffde59;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            text-align: center;
+            max-width: 300px;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #ffde59;
+            color: #333;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background-color: #ffcc00;
+        }
+        
+        .instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .final-score {
+            font-size: 60px;
+            color: #ffde59;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .best-score {
+            font-size: 24px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="game-canvas"></canvas>
+        <div class="score-display">0</div>
+        
+        <div class="start-screen">
+            <h1>Jeu de l'Oiseau</h1>
+            <p>Cliquez ou appuyez sur ESPACE pour faire voler l'oiseau et éviter les obstacles</p>
+            <button id="start-button">Commencer</button>
+            <div class="instructions">Appuyez sur ESPACE ou cliquez pour sauter</div>
+        </div>
+        
+        <div class="game-over-screen">
+            <h1>Game Over</h1>
+            <div class="final-score">0</div>
+            <div class="best-score">Meilleur score: 0</div>
+            <button id="restart-button">Rejouer</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('game-canvas');
+            const ctx = canvas.getContext('2d');
+            const scoreDisplay = document.querySelector('.score-display');
+            const startScreen = document.querySelector('.start-screen');
+            const gameOverScreen = document.querySelector('.game-over-screen');
+            const finalScoreDisplay = document.querySelector('.final-score');
+            const bestScoreDisplay = document.querySelector('.best-score');
+            const startButton = document.getElementById('start-button');
+            const restartButton = document.getElementById('restart-button');
+            
+            // Définir la taille du canvas
+            canvas.width = 360;
+            canvas.height = 640;
+            
+            // Variables du jeu
+            let game = {
+                isRunning: false,
+                score: 0,
+                bestScore: 0,
+                gravity: 0.5,
+                speed: 3
+            };
+            
+            // Oiseau
+            let bird = {
+                x: 50,
+                y: canvas.height / 2,
+                width: 34,
+                height: 24,
+                velocity: 0,
+                jump: -8,
+                draw: function() {
+                    ctx.fillStyle = '#ffde59';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 15, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Dessiner le bec
+                    ctx.fillStyle = '#ff9000';
+                    ctx.beginPath();
+                    ctx.moveTo(this.x + 15, this.y);
+                    ctx.lineTo(this.x + 25, this.y - 5);
+                    ctx.lineTo(this.x + 25, this.y + 5);
+                    ctx.fill();
+                    
+                    // Dessiner l'œil
+                    ctx.fillStyle = 'black';
+                    ctx.beginPath();
+                    ctx.arc(this.x + 8, this.y - 5, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Dessiner l'aile
+                    ctx.fillStyle = '#ffcc00';
+                    ctx.beginPath();
+                    ctx.ellipse(this.x - 5, this.y + 5, 10, 7, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                },
+                flap: function() {
+                    this.velocity = this.jump;
+                },
+                update: function() {
+                    this.velocity += game.gravity;
+                    this.y += this.velocity;
+                    
+                    // Empêcher l'oiseau de sortir de l'écran par le haut
+                    if (this.y < 0) {
+                        this.y = 0;
+                        this.velocity = 0;
+                    }
+                    
+                    // Vérifier la collision avec le sol
+                    if (this.y + this.height > canvas.height) {
+                        gameOver();
+                    }
+                }
+            };
+            
+            // Tuyaux
+            let pipes = {
+                position: [],
+                gap: 200,
+                maxYPos: -150,
+                width: 60,
+                draw: function() {
+                    for (let i = 0; i < this.position.length; i++) {
+                        let p = this.position[i];
+                        
+                        // Tuyau du haut
+                        ctx.fillStyle = '#33cc33';
+                        ctx.fillRect(p.x, p.y, this.width, p.height);
+                        
+                        // Bordure du tuyau du haut
+                        ctx.fillStyle = '#229922';
+                        ctx.fillRect(p.x - 2, p.y + p.height - 20, this.width + 4, 20);
+                        
+                        // Tuyau du bas
+                        let bHeight = canvas.height - p.height - this.gap;
+                        ctx.fillStyle = '#33cc33';
+                        ctx.fillRect(p.x, p.y + p.height + this.gap, this.width, bHeight);
+                        
+                        // Bordure du tuyau du bas
+                        ctx.fillStyle = '#229922';
+                        ctx.fillRect(p.x - 2, p.y + p.height + this.gap, this.width + 4, 20);
+                    }
+                },
+                update: function() {
+                    if (game.isRunning) {
+                        // Générer de nouveaux tuyaux
+                        if (frames % 100 === 0) {
+                            this.position.push({
+                                x: canvas.width,
+                                y: this.maxYPos * (Math.random() + 1),
+                                height: 200,
+                                counted: false
+                            });
+                        }
+                        
+                        for (let i = 0; i < this.position.length; i++) {
+                            let p = this.position[i];
+                            
+                            // Déplacer les tuyaux
+                            p.x -= game.speed;
+                            
+                            // Supprimer les tuyaux hors de l'écran
+                            if (p.x + this.width < 0) {
+                                this.position.shift();
+                            }
+                            
+                            // Vérifier les collisions
+                            if (
+                                bird.x + bird.width > p.x && 
+                                bird.x < p.x + this.width && 
+                                (bird.y < p.height + p.y || 
+                                 bird.y + bird.height > p.y + p.height + pipes.gap)
+                            ) {
+                                gameOver();
+                            }
+                            
+                            // Compter le score quand l'oiseau dépasse un tuyau
+                            if (p.x + this.width < bird.x && !p.counted) {
+                                game.score++;
+                                scoreDisplay.textContent = game.score;
+                                p.counted = true;
+                            }
+                        }
+                    }
+                }
+            };
+            
+            // Arrière-plan
+            let background = {
+                draw: function() {
+                    // Ciel
+                    ctx.fillStyle = '#4facfe';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    // Nuages
+                    ctx.fillStyle = 'white';
+                    for (let i = 0; i < 3; i++) {
+                        ctx.beginPath();
+                        ctx.arc(100 + i * 120, 100, 30, 0, Math.PI * 2);
+                        ctx.arc(130 + i * 120, 90, 25, 0, Math.PI * 2);
+                        ctx.arc(120 + i * 120, 120, 20, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    
+                    // Sol
+                    ctx.fillStyle = '#deb887';
+                    ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
+                    
+                    // Herbe
+                    ctx.fillStyle = '#33cc33';
+                    ctx.fillRect(0, canvas.height - 40, canvas.width, 10);
+                }
+            };
+            
+            let frames = 0;
+            
+            function draw() {
+                background.draw();
+                pipes.draw();
+                bird.draw();
+                
+                // Dessiner le sol avec un motif
+                ctx.fillStyle = '#a67c52';
+                for (let i = 0; i < canvas.width; i += 15) {
+                    ctx.fillRect(i, canvas.height - 40, 10, 5);
+                }
+            }
+            
+            function update() {
+                bird.update();
+                pipes.update();
+            }
+            
+            function loop() {
+                update();
+                draw();
+                frames++;
+                
+                if (game.isRunning) {
+                    requestAnimationFrame(loop);
+                }
+            }
+            
+            function startGame() {
+                game.isRunning = true;
+                game.score = 0;
+                scoreDisplay.textContent = game.score;
+                
+                // Réinitialiser la position de l'oiseau
+                bird.y = canvas.height / 2;
+                bird.velocity = 0;
+                
+                // Vider les tuyaux
+                pipes.position = [];
+                
+                // Cacher l'écran de démarrage
+                startScreen.style.display = 'none';
+                gameOverScreen.style.display = 'none';
+                
+                frames = 0;
+                loop();
+            }
+            
+            function gameOver() {
+                game.isRunning = false;
+                
+                // Mettre à jour le meilleur score
+                if (game.score > game.bestScore) {
+                    game.bestScore = game.score;
+                    bestScoreDisplay.textContent = `Meilleur score: ${game.bestScore}`;
+                }
+                
+                // Afficher l'écran de game over
+                finalScoreDisplay.textContent = game.score;
+                gameOverScreen.style.display = 'flex';
+            }
+            
+            // Événements
+            startButton.addEventListener('click', startGame);
+            restartButton.addEventListener('click', startGame);
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.code === 'Space') {
+                    if (game.isRunning) {
+                        bird.flap();
+                    }
+                }
+            });
+            
+            canvas.addEventListener('click', function() {
+                if (game.isRunning) {
+                    bird.flap();
+                }
+            });
+            
+            // Initialiser l'affichage du meilleur score
+            bestScoreDisplay.textContent = `Meilleur score: ${game.bestScore}`;
+            
+            // Dessiner l'écran initial
+            draw();
+        });
+    </script>
+</body>
+</html>
